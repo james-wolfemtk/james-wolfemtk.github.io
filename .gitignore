@@ -1,0 +1,14 @@
+# Original full-size photos. The site uses the resized copies in assets/img/.
+Media/
+
+# Local notes and editor or AI-tool files: keep off the public site
+CLAUDE.local.md
+.claude/
+.mcp.json
+.vscode/
+.env
+
+# Junk files Windows and Mac create
+Thumbs.db
+desktop.ini
+.DS_Store
