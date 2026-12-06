@@ -73,7 +73,6 @@
         <p>Before, the team would wait for a finished intake and exhaust system to begin muffler testing, packaging it within the frame. I reworked the design process of the muffler, focusing on physical prototyping and real data. I began the design process in the spring, aiming to have a physical prototype before final design in November. Using a dynamometer and the previous year's intake and exhaust designs, I would be able to get accurate data of how the muffler would perform.</p>
 
         <h2>Simulation and testing</h2>
-        <p class="todo"><strong>To write (you):</strong> which tools you used for which question (for example, which runs were acoustic and which were flow), what you tested physically, and how well the two agreed. Only name tools you actually used here.</p>
         <figure>
           <img src="../assets/img/muffler-chamber-1280.jpg"
                srcset="../assets/img/muffler-chamber-640.jpg 640w, ../assets/img/muffler-chamber-1280.jpg 1280w"
@@ -81,6 +80,15 @@
                alt="SolidWorks model of the muffler internals: a half-round expansion chamber with two perforated tubes of different lengths">
           <figcaption><strong>Expansion Chamber:</strong> In order to better target low-frequency waves, I designed a reactive expansion chamber along with two perforated tubes with lengths of 10.5 inches and 6 inches, to encapsulate the resonant frequencies of 733 Hz and 1100 Hz.</figcaption>
         </figure>
+        <p>To simulate the muffler design, I began with a harmonic acoustic simulation through Ansys Mechanical. Simulating the air volume inside the muffler, the simulation showed a minimum transmission loss of 18 dBC.</p>
+        <figure>
+          <img src="../assets/img/transmission-loss-1280.png"
+               srcset="../assets/img/transmission-loss-640.png 640w, ../assets/img/transmission-loss-1280.png 1280w"
+               sizes="(min-width: 800px) 70ch, 100vw" width="1280" height="488" loading="lazy"
+               alt="Line chart of simulated transmission loss from 228 to 3000 Hz, ranging from about 18 to 40 dB">
+          <figcaption>Ansys Mechanical harmonic acoustic simulation: transmission loss from 228 to 3000 Hz.</figcaption>
+        </figure>
+        <p>Next, I used a Realis 1D engine simulation to simulate the volume of an unmuffled Yamaha R6. Using Excel, I took this data and subtracted the simulated transmission loss to get a graph of the final muffler performance at 11,000 RPM. As shown, the muffler would pass the sound test, having a maximum sound pressure level of 95 dB.</p>
         <figure>
           <img src="../assets/img/spl-sim-1280.png"
                srcset="../assets/img/spl-sim-640.png 640w, ../assets/img/spl-sim-1280.png 1280w"
