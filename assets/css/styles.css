@@ -188,3 +188,15 @@ figcaption { color: var(--ink-soft); font-size: .95rem; margin-top: .5rem; }
 .photo-pair figure { margin: 0; }
 .photo-pair img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 @media (max-width: 560px) { .photo-pair { grid-template-columns: 1fr; } }
+
+/* ---------- Inset images that text wraps around (project pages) ---------- */
+.article h2, .article .pair, .article figure:not(.inset) { clear: both; }
+.article::after { content: ""; display: block; clear: both; }
+.inset { float: right; width: 45%; margin: .35rem 0 1rem 1.5rem; }
+.inset figcaption { font-size: .88rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0; }
+.pair figure { margin: 0; }
+@media (max-width: 600px) {
+  .inset { float: none; width: 100%; margin: 1.5rem 0; }
+  .pair { grid-template-columns: 1fr; }
+}
