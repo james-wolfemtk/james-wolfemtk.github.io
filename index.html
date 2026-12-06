@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -43,9 +43,12 @@
             <a class="button" href="assets/James-Wolfe-Resume.pdf">Resume (PDF)</a>
           </div>
         </div>
-        <!-- TODO photo: your best shot of the car or a muffler, 1280 px wide.
-             Swap this div for an <img> (see README.md). -->
-        <div class="photo-slot tall">Photo: the NovaRacing car or your muffler on the car (your best shot goes here)</div>
+        <figure class="hero-photo">
+          <img src="assets/img/novaracing-car-1280.jpg"
+               srcset="assets/img/novaracing-car-640.jpg 640w, assets/img/novaracing-car-1280.jpg 1280w"
+               sizes="(min-width: 820px) 480px, 100vw" width="1280" height="1707"
+               alt="NovaRacing's black and blue Formula SAE car, number 64, parked in the team's shop">
+        </figure>
       </div>
     </section>
 
@@ -63,7 +66,7 @@
           <table class="spec">
             <tr><th scope="row">School</th><td>Villanova University, Villanova, PA</td></tr>
             <tr><th scope="row">Degree</th><td>Bachelor of Mechanical Engineering</td></tr>
-            <tr><th scope="row">Dates</th><td>Aug. 2025 – May 2029 (expected)</td></tr>
+            <tr><th scope="row">Dates</th><td>Aug 2025 – May 2029 (expected)</td></tr>
             <tr><th scope="row">GPA</th><td>3.77</td></tr>
             <!-- TODO coursework: optional. Add the same courses, in the same order, as your résumé. -->
           </table>
@@ -73,26 +76,46 @@
 
     <section id="projects">
       <div class="wrap">
-        <div class="section-head"><h2>Projects</h2><p>NovaRacing, Villanova Formula SAE</p></div>
+        <div class="section-head"><h2>Projects</h2><p>Formula SAE and coursework</p></div>
         <div class="projects">
 
           <article class="project">
             <div class="project-media">
-              <div class="photo-slot">Photo or render: the VU18 muffler (CAD render or prototype)</div>
+              <img src="assets/img/muffler-prototype-1280.jpg"
+                   srcset="assets/img/muffler-prototype-640.jpg 640w, assets/img/muffler-prototype-1280.jpg 1280w"
+                   sizes="(min-width: 1120px) 590px, (min-width: 820px) 52vw, 100vw" width="1280" height="1091" loading="lazy"
+                   alt="Gray 3D-printed muffler prototype with two perforated outlets, on a shop workbench">
             </div>
             <div>
               <span class="status live">In progress</span>
               <h3><a href="projects/vu18-muffler.html">VU18 muffler</a></h3>
-              <p>The muffler for the team's next car, developed with acoustic and fluid simulations and physical testing.</p>
+              <p>The muffler for the team's next car, developed with Ansys acoustic and CFD simulations and physical testing.</p>
               <table class="spec">
-                <tr><th scope="row">Dates</th><td>Mar. 2026 – Present</td></tr>
+                <tr><th scope="row">Dates</th><td>Mar 2026 – Present</td></tr>
                 <tr><th scope="row">Weight</th><td>1.9 lb</td></tr>
               </table>
               <a class="button" href="projects/vu18-muffler.html">Read about the VU18 muffler</a>
             </div>
           </article>
 
-          <!-- TODO: a third project? Copy one <article> above and a project page. -->
+          <article class="project">
+            <div class="project-media">
+              <img src="assets/img/beetlebot-trophy-1280.jpg"
+                   srcset="assets/img/beetlebot-trophy-640.jpg 640w, assets/img/beetlebot-trophy-1280.jpg 1280w"
+                   sizes="(min-width: 1120px) 590px, (min-width: 820px) 52vw, 100vw" width="1280" height="1707" loading="lazy"
+                   alt="The team's combat robot on the floor next to the Villanova BeetleBot Competition champions trophy">
+            </div>
+            <div>
+              <span class="status done">Champion</span>
+              <h3><a href="projects/beetlebot.html">BeetleBot combat robot</a></h3>
+              <p>A weaponized combat robot under 3 pounds, built by a team of four for ME 2505. It won the annual Villanova BeetleBot Competition.</p>
+              <table class="spec">
+                <tr><th scope="row">Dates</th><td>Aug 2026 – Dec 2026</td></tr>
+                <tr><th scope="row">Weight limit</th><td>3 lb</td></tr>
+              </table>
+              <a class="button" href="projects/beetlebot.html">Read about the BeetleBot</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -104,21 +127,26 @@
         <div class="section-head"><h2>Experience</h2></div>
         <div class="jobs">
           <article class="job">
-            <div class="when">Sept. 2025 – Present<br>Villanova, PA</div>
+            <div class="when">Sep 2025 – Present<br>Villanova, PA</div>
             <div>
               <h3>NovaRacing</h3>
-              <!-- TODO: your résumé doesn't list "Powertrain Lead" yet. Add it there with dates, then match it here. -->
-              <p class="role">Powertrain Lead, Villanova Formula SAE Team</p>
+              <p class="role">Villanova Formula SAE Team</p>
               <div class="sub">
-                <h4>VU18 Muffler, Mar. 2026 – Present</h4>
+                <h4>VU19 Powertrain System Lead, Dec 2026 – Present</h4>
                 <ul>
-                  <li>Remodeled plan for muffler testing and manufacturing that cut six months off the design process.</li>
-                  <li>Engineered and optimized a muffler design to achieve at least 18 dBC of noise reduction across a spectrum of 200 Hz – 3000 Hz while minimizing exhaust backpressure to 0.8 kPa, using acoustic and fluid simulations and physical testing.</li>
-                  <li>Minimized weight to 1.9 lbs.</li>
+                  <li>Lead a team of 24 engineers in the design of a FSAE powertrain system with an emphasis on performance reliability, communication, and knowledge transfer.</li>
                 </ul>
               </div>
               <div class="sub">
-                <h4>VU17 Muffler, Nov. 2025 – May 2026</h4>
+                <h4>VU18 Muffler, Mar 2026 – Present</h4>
+                <ul>
+                  <li>Simulated and optimized a muffler design to achieve at least 18 dBC of noise reduction across a spectrum of 200 Hz – 3000 Hz while minimizing exhaust backpressure to 0.8 kPa, using Ansys acoustic and CFD simulations and physical testing.</li>
+                  <li>Minimized weight to 1.9 lbs, designing around lightweighting, in-house manufacturability, and integration within the full-car powertrain system.</li>
+                  <li>Remodeled plan for muffler testing and manufacturing that cut six months off the design process.</li>
+                </ul>
+              </div>
+              <div class="sub">
+                <h4>VU17 Muffler, Nov 2025 – May 2026</h4>
                 <ul>
                   <li>Designed and manufactured a muffler that reduced the maximum sound pressure level of a 4-stroke Yamaha R6 engine from 120 dBC to 100 dBC.</li>
                   <li>Reduced the weight of the muffler by 1.5 pounds from the previous year.</li>
@@ -128,10 +156,10 @@
           </article>
 
           <article class="job">
-            <div class="when">June 2026 – Aug. 2026<br>Wainscott, NY</div>
+            <div class="when">June 2026 – Aug 2026<br>Wainscott, NY</div>
             <div>
               <h3>SoundSense, LLC</h3>
-              <p class="role">Acoustic Consulting Engineer</p>
+              <p class="role">Acoustic Consulting Engineering Internship</p>
               <ul>
                 <li>Consulted a client list of over 100 residential, commercial, and institutional spaces on acoustic design, writing reports on acoustic analysis and engineered solutions.</li>
                 <li>Performed examinations that tested acoustic properties including ambient noise levels and reverberation rates in over 10 client residences using handheld and fixed sound meters.</li>
@@ -140,7 +168,18 @@
           </article>
 
           <article class="job">
-            <div class="when">May 2024 – Aug. 2026<br>Montauk, NY</div>
+            <div class="when">Aug 2026 – Dec 2026<br>Villanova, PA</div>
+            <div>
+              <h3>Villanova BeetleBot Champion</h3>
+              <p class="role">ME 2505 Final Project</p>
+              <ul>
+                <li>Designed, manufactured and operated a weaponized combat robot that prioritized stability while staying under a total weight of 3 pounds that won the annual Villanova Beetlebot Competition in a team of 4.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="when">May 2024 – Aug 2026<br>Montauk, NY</div>
             <div>
               <h3>Uihlein's Marina</h3>
               <p class="role">Dockhand Manager</p>
@@ -154,7 +193,7 @@
           </article>
 
           <article class="job">
-            <div class="when">June 2022 – Aug. 2022<br>Montauk, NY</div>
+            <div class="when">June 2022 – Aug 2022<br>Montauk, NY</div>
             <div>
               <h3>Montauk Marine Electronics</h3>
               <p class="role">Marine Electrician Assistant</p>
@@ -192,7 +231,7 @@
           <div>
             <h3>Hardware</h3>
             <ul class="chips">
-              <li>CNC Mills</li><li>CNC Lathe</li><li>3D Printing</li><li>Plasma Cutters</li><li>Laser Cutting</li><li>Metalworking</li><li>Heavy machinery</li>
+              <li>CNC Mill and Lathe</li><li>3D Printing</li><li>Plasma Cutting</li><li>Laser Cutting</li><li>Metalworking</li><li>Heavy machinery</li>
             </ul>
           </div>
         </div>

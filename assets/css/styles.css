@@ -179,3 +179,12 @@ figcaption { color: var(--ink-soft); font-size: .95rem; margin-top: .5rem; }
   .site-header nav { gap: .25rem 1rem; }
   .spec th { width: 42%; }
 }
+
+/* ---------- Real photos ---------- */
+.hero-photo { margin: 0; }
+.hero-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.project-media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.photo-pair figure { margin: 0; }
+.photo-pair img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+@media (max-width: 560px) { .photo-pair { grid-template-columns: 1fr; } }
