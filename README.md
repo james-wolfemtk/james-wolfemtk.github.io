@@ -10,7 +10,7 @@ projects/vu18-muffler.html  VU18 muffler (in progress)
 404.html                    "Page not found" (uses /-rooted paths on purpose)
 assets/css/styles.css       All styling. Colors and fonts are variables at the top.
 assets/img/                 Resized, metadata-free photos + favicon.svg
-assets/James-Wolfe-Resume.pdf  Web copy of the résumé (phone number removed)
+assets/James-Wolfe-Resume.pdf  Web copy of the resume (phone number removed)
 Media/                      Original photos, kept out of git by .gitignore
 ```
 
@@ -44,14 +44,14 @@ Preview locally before each push: VS Code's **Live Server** extension, or `pytho
 - Make each photo with `magick Media/x.jpg -auto-orient -strip -resize 1280x -quality 82 assets/img/x-1280.jpg` (and again at 640). `-strip` removes GPS location.
 - Make `assets/img/og-image.jpg` (1200 × 630), your best shot, for LinkedIn previews.
 - Ask the team before posting CAD, data or sponsor material, and before naming people in photos.
-- Add "Powertrain Lead" (with dates) to your résumé, since the site uses that title and they must match.
+- Add "Powertrain Lead" (with dates) to your resume, since the site uses that title and they must match.
 - Check the site on your phone, then run the link through LinkedIn's Post Inspector.
 
 ## Upkeep rules
 
 - The header and footer are copied on every page. Change a nav link? Change it on every page.
 - After editing `styles.css`, bump `?v=1` to `?v=2` on its `<link>` in every page.
-- Résumé is the source of truth. When it changes: export a web copy without phone number or street address, check the PDF's Author shows your name, save it over `assets/James-Wolfe-Resume.pdf` with the same name, then make Skills, Education and Experience here match (same order).
+- Resume is the source of truth. When it changes: export a web copy without phone number or street address, check the PDF's Author shows your name, save it over `assets/James-Wolfe-Resume.pdf` with the same name, then make Skills, Education and Experience here match (same order).
 - New photos: originals in `Media/`, resized copies in `assets/img/`, lowercase-hyphen names.
 - Write your own project text. Use "projected" for simulated results and footnote anything preliminary.
 
