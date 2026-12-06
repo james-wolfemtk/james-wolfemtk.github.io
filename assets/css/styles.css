@@ -201,13 +201,19 @@ figcaption { color: var(--ink-soft); font-size: .95rem; margin-top: .5rem; }
   .pair { grid-template-columns: 1fr; }
 }
 
-/* ---------- Laptop/desktop scale: everything a notch smaller ---------- */
+/* ---------- Laptop/desktop: smaller headings, normal body text, wider project pages ---------- */
 @media (min-width: 821px) {
-  html { font-size: 90%; }
-  .hero h1 { font-size: clamp(3.6rem, 9vw, 6.5rem); }
-  .page-head h1 { font-size: clamp(2.8rem, 6vw, 4.5rem); }
-  h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
-  .stat .num { font-size: clamp(2.2rem, 4.5vw, 2.8rem); }
+  .hero h1 { font-size: clamp(3.2rem, 8vw, 5.85rem); }
+  .page-head h1 { font-size: clamp(2.5rem, 5.4vw, 4rem); }
+  h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+  .article h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+  h3 { font-size: 1.5rem; }
+  .job h3 { font-size: 1.4rem; }
+  .stat .num { font-size: clamp(2rem, 4vw, 2.5rem); }
+  .brand { font-size: 1.45rem; }
   section { padding: clamp(2rem, 5vw, 3.5rem) 0; }
   .hero-photo { max-width: 400px; justify-self: end; width: 100%; }
+  .article { max-width: none; }
+  .page-head .lede { max-width: 70ch; }
+  .article > figure:not(.inset) { max-width: 900px; margin-left: auto; margin-right: auto; }
 }
