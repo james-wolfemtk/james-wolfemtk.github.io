@@ -7,7 +7,6 @@ Plain HTML and CSS, hosted free on GitHub Pages. No build step.
 ```
 index.html                  Home: intro, about, education, projects, experience, skills, contact
 projects/vu18-muffler.html  VU18 muffler (in progress)
-projects/vu17-muffler.html  VU17 muffler (completed)
 404.html                    "Page not found" (uses /-rooted paths on purpose)
 assets/css/styles.css       All styling. Colors and fonts are variables at the top.
 assets/img/                 Resized, metadata-free photos + favicon.svg
