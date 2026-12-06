@@ -200,3 +200,14 @@ figcaption { color: var(--ink-soft); font-size: .95rem; margin-top: .5rem; }
   .inset { float: none; width: 100%; margin: 1.5rem 0; }
   .pair { grid-template-columns: 1fr; }
 }
+
+/* ---------- Laptop/desktop scale: everything a notch smaller ---------- */
+@media (min-width: 821px) {
+  html { font-size: 90%; }
+  .hero h1 { font-size: clamp(3.6rem, 9vw, 6.5rem); }
+  .page-head h1 { font-size: clamp(2.8rem, 6vw, 4.5rem); }
+  h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+  .stat .num { font-size: clamp(2.2rem, 4.5vw, 2.8rem); }
+  section { padding: clamp(2rem, 5vw, 3.5rem) 0; }
+  .hero-photo { max-width: 400px; justify-self: end; width: 100%; }
+}
