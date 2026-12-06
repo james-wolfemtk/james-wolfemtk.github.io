@@ -96,6 +96,14 @@
                alt="Line chart of simulated sound pressure level from 0 to 3000 Hz at 11,000 rpm, comparing the unmuffled engine, the simulated muffler, and the FSAE limit">
           <figcaption>Simulated sound pressure level at 11,000 rpm. Blue is the unmuffled engine, orange is with the muffler, and the dashed line is the FSAE limit.</figcaption>
         </figure>
+        <p>Next, I created a CFD simulation through Ansys Fluent to analyze the air flow through the expansion chamber. I used a simplified SolidWorks model for the sim, since theoretically the straight perforated sections of the muffler would have a negligible pressure drop.</p>
+        <figure>
+          <img src="../assets/img/cfd-model-1280.jpg"
+               srcset="../assets/img/cfd-model-640.jpg 640w, ../assets/img/cfd-model-1280.jpg 1280w"
+               sizes="(min-width: 800px) 70ch, 100vw" width="1280" height="993" loading="lazy"
+               alt="Simplified SolidWorks model of the expansion chamber with two plain inlet and outlet tubes, used for the CFD simulation">
+          <figcaption>The simplified SolidWorks model used for the CFD simulation.</figcaption>
+        </figure>
         <figure>
           <img src="../assets/img/cfd-velocity-1280.jpg"
                srcset="../assets/img/cfd-velocity-640.jpg 640w, ../assets/img/cfd-velocity-1280.jpg 1280w"
@@ -110,6 +118,12 @@
                alt="Ansys Fluent contour plot of turbulent kinetic energy, concentrated on the inner side of the bend">
           <figcaption>Ansys Fluent CFD: turbulent kinetic energy through the muffler.</figcaption>
         </figure>
+        <figure>
+          <img src="../assets/img/cfd-pressure.png" width="448" height="141" loading="lazy" style="width: min(100%, 448px)"
+               alt="Ansys Fluent report of area-weighted average total pressure: 2054.9 Pa at the inlet and 1162.0 Pa at the outlet">
+          <figcaption>Ansys Fluent report: area-weighted average total pressure at the inlet and outlet.</figcaption>
+        </figure>
+        <p>The expansion chamber had a simulated pressure drop of 0.892 kPa, which was a low enough pressure drop to support the continuation of the double pass muffler instead of a single pass muffler that incorporated Helmholtz resonators.</p>
 
         <h2>Status and next steps</h2>
         <p class="todo"><strong>To write (you):</strong> where it stands today (in design, prototyped, on the car?) and what's next. Keep this current; update it when the project hits a milestone.</p>
