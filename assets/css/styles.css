@@ -221,3 +221,25 @@ figcaption { color: var(--ink-soft); font-size: .95rem; margin-top: .5rem; }
 #about .two-col > div:first-child::after { content: ""; display: block; clear: both; }
 video { max-width: 100%; height: auto; display: block; }
 .inset.clip { width: 34%; }
+
+/* ---------- Exploded-view showcase (VU18 page) ---------- */
+.showcase { margin: 2rem 0 2.5rem; }
+.plate { border: 1px solid var(--ink); background: var(--paper); box-shadow: 6px 6px 0 var(--paper-deep); }
+.plate-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: var(--ink); color: var(--paper);
+  font-family: var(--font-head); font-weight: 700; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; padding: .45rem .9rem; }
+.plate-meta { display: flex; align-items: center; gap: .8rem; color: rgba(242,239,231,.7); }
+.plate-live::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: var(--heat);
+  margin-right: .55rem; vertical-align: .08em; box-shadow: 0 0 0 0 rgba(179,68,28,.6); animation: plate-pulse 2.4s infinite; }
+@keyframes plate-pulse { 0% { box-shadow: 0 0 0 0 rgba(179,68,28,.55); } 70%, 100% { box-shadow: 0 0 0 .5rem rgba(179,68,28,0); } }
+.plate-view { position: relative; background-color: #fff;
+  background-image: linear-gradient(rgba(20,40,75,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(20,40,75,.07) 1px, transparent 1px);
+  background-size: 32px 32px; background-position: -1px -1px; }
+.plate-view video { width: 100%; mix-blend-mode: multiply; }
+.plate-view::before, .plate-view::after { content: ""; position: absolute; width: 22px; height: 22px; pointer-events: none; }
+.plate-view::before { top: 12px; left: 12px; border-top: 2px solid var(--heat); border-left: 2px solid var(--heat); }
+.plate-view::after { bottom: 12px; right: 12px; border-bottom: 2px solid var(--heat); border-right: 2px solid var(--heat); }
+.plate-toggle { font: 600 .75rem var(--font-body); letter-spacing: .04em; text-transform: uppercase; color: var(--paper); background: transparent;
+  border: 1px solid rgba(242,239,231,.55); padding: .15rem .6rem; cursor: pointer; }
+.plate-toggle:hover, .plate-toggle:focus-visible { background: var(--paper); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .plate-live::before { animation: none; } }
+@media (max-width: 480px) { .plate-bar { font-size: .85rem; } .plate-view::before, .plate-view::after { width: 14px; height: 14px; } }

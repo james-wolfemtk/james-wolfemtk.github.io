@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=9">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,11 +40,15 @@
         <p class="lede">NovaRacing, Villanova Formula SAE. I'm designing the next muffler, using Ansys acoustic and CFD simulations and physical testing, and I reworked how we test and build it.</p>
       </div>
 
-      <figure>
-        <img src="../assets/img/muffler-cad-1280.jpg"
-             srcset="../assets/img/muffler-cad-640.jpg 640w, ../assets/img/muffler-cad-1280.jpg 1280w"
-             sizes="(min-width: 1120px) 1040px, 100vw" width="1280" height="880"
-             alt="SolidWorks render of the muffler: a rounded body with two outlets showing perforated inner tubes">
+      <figure class="showcase">
+        <div class="plate">
+          <div class="plate-bar"><span class="plate-live">Exploded view</span><span class="plate-meta">SolidWorks <button class="plate-toggle" type="button" aria-pressed="false">Pause</button></span></div>
+          <div class="plate-view">
+            <video src="../assets/img/vu18-exploded.mp4" poster="../assets/img/vu18-exploded-poster.jpg" width="1280" height="616"
+                   autoplay muted loop playsinline preload="auto"
+                   aria-label="Animation of the muffler assembly separating into its parts (inlet pipe, double-pass body, perforated tubes, end plate and expansion chamber cap) and coming back together"></video>
+          </div>
+        </div>
         <figcaption>Final SolidWorks assembly of the VU18 Double Pass muffler.</figcaption>
       </figure>
 
@@ -166,6 +170,15 @@
       </div>
     </div>
   </main>
+  <script>
+    (function () {
+      var v = document.querySelector('.plate-view video'), b = document.querySelector('.plate-toggle');
+      if (!v || !b) return;
+      function set(paused) { if (paused) v.pause(); else v.play(); b.textContent = paused ? 'Play' : 'Pause'; b.setAttribute('aria-pressed', paused); }
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) set(true);
+      b.addEventListener('click', function () { set(!v.paused); });
+    })();
+  </script>
 
   <footer class="site-footer">
     <div class="wrap"><p>© 2026 James Wolfe</p></div>
