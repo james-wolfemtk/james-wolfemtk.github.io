@@ -234,8 +234,8 @@ video { max-width: 100%; height: auto; display: block; }
 .plate-view { position: relative; background-color: #fff;
   background-image: linear-gradient(rgba(20,40,75,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(20,40,75,.07) 1px, transparent 1px);
   background-size: 32px 32px; background-position: -1px -1px; }
-.plate-view { display: grid; cursor: pointer; }
-.plate-vid { grid-area: 1 / 1; width: 100%; mix-blend-mode: multiply; opacity: 0; }
+.plate-view { display: grid; cursor: pointer; background: #e9eaee; }
+.plate-vid { grid-area: 1 / 1; width: 100%; opacity: 0; }
 .plate-vid.is-on { opacity: 1; }
 .plate-view::before, .plate-view::after { content: ""; position: absolute; width: 22px; height: 22px; pointer-events: none; }
 .plate-view::before { top: 12px; left: 12px; border-top: 2px solid var(--heat); border-left: 2px solid var(--heat); }
