@@ -47,10 +47,10 @@
             <span class="plate-meta">SolidWorks <button class="plate-btn" type="button">Explode</button></span>
           </div>
           <div class="plate-view" title="Click to explode or collapse">
-            <video class="plate-vid is-on" src="../assets/img/vu18-explode-v2.mp4" poster="../assets/img/vu18-assembled-v2.jpg"
+            <video class="plate-vid is-on" src="../assets/img/vu18-explode-v3.mp4" poster="../assets/img/vu18-assembled-v3.jpg"
                    width="1134" height="582" muted playsinline preload="auto"
                    aria-label="SolidWorks assembly of the muffler. Use the Explode button to separate it into its parts: inlet pipe, double-pass body, perforated tubes, end plate and expansion chamber cap."></video>
-            <video class="plate-vid" src="../assets/img/vu18-collapse-v2.mp4" poster="../assets/img/vu18-exploded-v2.jpg"
+            <video class="plate-vid" src="../assets/img/vu18-collapse-v3.mp4" poster="../assets/img/vu18-exploded-v3.jpg"
                    width="1134" height="582" muted playsinline preload="auto" aria-hidden="true"></video>
           </div>
         </div>
@@ -196,7 +196,7 @@
         busy = true; view.classList.add('is-moving');
         btn.textContent = exploded ? 'Collapsing' : 'Exploding';
         if (still) { v.currentTime = Math.max(v.duration - 0.05, 0) || 0; show(v); done(); return; }
-        v.currentTime = 0; v.playbackRate = 1.5;
+        v.currentTime = 0;
         var p = v.play();
         var swap = function () { show(v); v.removeEventListener('playing', swap); };
         v.addEventListener('playing', swap);
