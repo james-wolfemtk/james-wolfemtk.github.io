@@ -234,12 +234,17 @@ video { max-width: 100%; height: auto; display: block; }
 .plate-view { position: relative; background-color: #fff;
   background-image: linear-gradient(rgba(20,40,75,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(20,40,75,.07) 1px, transparent 1px);
   background-size: 32px 32px; background-position: -1px -1px; }
-.plate-view video { width: 100%; mix-blend-mode: multiply; }
+.plate-view { display: grid; cursor: pointer; }
+.plate-vid { grid-area: 1 / 1; width: 100%; mix-blend-mode: multiply; opacity: 0; }
+.plate-vid.is-on { opacity: 1; }
 .plate-view::before, .plate-view::after { content: ""; position: absolute; width: 22px; height: 22px; pointer-events: none; }
 .plate-view::before { top: 12px; left: 12px; border-top: 2px solid var(--heat); border-left: 2px solid var(--heat); }
 .plate-view::after { bottom: 12px; right: 12px; border-bottom: 2px solid var(--heat); border-right: 2px solid var(--heat); }
-.plate-toggle { font: 600 .75rem var(--font-body); letter-spacing: .04em; text-transform: uppercase; color: var(--paper); background: transparent;
-  border: 1px solid rgba(242,239,231,.55); padding: .15rem .6rem; cursor: pointer; }
-.plate-toggle:hover, .plate-toggle:focus-visible { background: var(--paper); color: var(--ink); }
+.plate-btn { font: 600 .8rem var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--heat);
+  border: 0; padding: .35rem .9rem; cursor: pointer; min-width: 7.5rem; }
+.plate-btn:hover, .plate-btn:focus-visible { background: #fff; color: var(--heat); }
+.is-moving .plate-vid, .is-moving { cursor: progress; }
+.plate-live::before { animation: none; }
+.plate:has(.is-moving) .plate-live::before { animation: plate-pulse 1s infinite; }
 @media (prefers-reduced-motion: reduce) { .plate-live::before { animation: none; } }
-@media (max-width: 480px) { .plate-bar { font-size: .85rem; } .plate-view::before, .plate-view::after { width: 14px; height: 14px; } }
+@media (max-width: 480px) { .plate-bar { font-size: .85rem; } .plate-meta { font-size: 0; } .plate-view::before, .plate-view::after { width: 14px; height: 14px; } }

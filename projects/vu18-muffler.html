@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=9">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=10">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,11 +42,16 @@
 
       <figure class="showcase">
         <div class="plate">
-          <div class="plate-bar"><span class="plate-live">Exploded view</span><span class="plate-meta">SolidWorks <button class="plate-toggle" type="button" aria-pressed="false">Pause</button></span></div>
-          <div class="plate-view">
-            <video src="../assets/img/vu18-exploded.mp4" poster="../assets/img/vu18-exploded-poster.jpg" width="1280" height="616"
-                   autoplay muted loop playsinline preload="auto"
-                   aria-label="Animation of the muffler assembly separating into its parts (inlet pipe, double-pass body, perforated tubes, end plate and expansion chamber cap) and coming back together"></video>
+          <div class="plate-bar">
+            <span class="plate-live" aria-live="polite">Assembled</span>
+            <span class="plate-meta">SolidWorks <button class="plate-btn" type="button">Explode</button></span>
+          </div>
+          <div class="plate-view" title="Click to explode or collapse">
+            <video class="plate-vid is-on" src="../assets/img/vu18-explode.mp4" poster="../assets/img/vu18-assembled.jpg"
+                   width="1600" height="756" muted playsinline preload="auto"
+                   aria-label="SolidWorks assembly of the muffler. Use the Explode button to separate it into its parts: inlet pipe, double-pass body, perforated tubes, end plate and expansion chamber cap."></video>
+            <video class="plate-vid" src="../assets/img/vu18-collapse.mp4" poster="../assets/img/vu18-exploded-end.jpg"
+                   width="1600" height="756" muted playsinline preload="auto" aria-hidden="true"></video>
           </div>
         </div>
         <figcaption>Final SolidWorks assembly of the VU18 Double Pass muffler.</figcaption>
@@ -172,11 +177,35 @@
   </main>
   <script>
     (function () {
-      var v = document.querySelector('.plate-view video'), b = document.querySelector('.plate-toggle');
-      if (!v || !b) return;
-      function set(paused) { if (paused) v.pause(); else v.play(); b.textContent = paused ? 'Play' : 'Pause'; b.setAttribute('aria-pressed', paused); }
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) set(true);
-      b.addEventListener('click', function () { set(!v.paused); });
+      var view = document.querySelector('.plate-view');
+      if (!view) return;
+      var vids = view.querySelectorAll('video'), ex = vids[0], co = vids[1];
+      var btn = document.querySelector('.plate-btn'), label = document.querySelector('.plate-live');
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var exploded = false, busy = false;
+      function show(v) { ex.classList.toggle('is-on', v === ex); co.classList.toggle('is-on', v === co); }
+      function done() {
+        busy = false; exploded = !exploded;
+        btn.textContent = exploded ? 'Collapse' : 'Explode';
+        label.textContent = exploded ? 'Exploded view' : 'Assembled';
+        view.classList.remove('is-moving');
+      }
+      function run() {
+        if (busy) return;
+        var v = exploded ? co : ex;
+        busy = true; view.classList.add('is-moving');
+        btn.textContent = exploded ? 'Collapsing' : 'Exploding';
+        if (still) { v.currentTime = Math.max(v.duration - 0.05, 0) || 0; show(v); done(); return; }
+        v.currentTime = 0;
+        var p = v.play();
+        var swap = function () { show(v); v.removeEventListener('playing', swap); };
+        v.addEventListener('playing', swap);
+        if (p && p.catch) p.catch(function () { show(v); done(); });
+      }
+      ex.addEventListener('ended', done);
+      co.addEventListener('ended', done);
+      btn.addEventListener('click', run);
+      view.addEventListener('click', run);
     })();
   </script>
 
