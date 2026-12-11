@@ -248,3 +248,20 @@ video { max-width: 100%; height: auto; display: block; }
 .plate:has(.is-moving) .plate-live::before { animation: plate-pulse 1s infinite; }
 @media (prefers-reduced-motion: reduce) { .plate-live::before { animation: none; } }
 @media (max-width: 480px) { .plate-bar { font-size: .85rem; } .plate-meta { font-size: 0; } .plate-view::before, .plate-view::after { width: 14px; height: 14px; } }
+
+/* ---------- Page transitions: project cards morph into their project pages ---------- */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+.vt-vu18-media { view-transition-name: vu18-media; }
+.vt-vu18-title { view-transition-name: vu18-title; }
+.vt-gloria-media { view-transition-name: gloria-media; }
+.vt-gloria-title { view-transition-name: gloria-title; }
+.vt-vu18-title, .vt-gloria-title { width: fit-content; }
+::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+::view-transition-old(root) { animation: vt-out .25s ease both; }
+::view-transition-new(root) { animation: vt-in .35s ease .1s both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
