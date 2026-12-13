@@ -268,3 +268,11 @@ video { max-width: 100%; height: auto; display: block; }
 
 /* ---------- Big monitors: scale the whole layout up so it isn't a thin column ---------- */
 @media (min-width: 1700px) { html { font-size: clamp(16px, calc(.75vw + 4px), 21px); } }
+
+/* ---------- Coursework chips (Education) ---------- */
+.coursework { margin-top: 1.75rem; }
+.coursework h3 { font-size: 1.4rem; margin-bottom: .5rem; }
+.cw-label { font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 1rem 0 .5rem; }
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips li { border: 1px solid var(--ink); background: #fff; padding: .3rem .7rem; font-size: .92rem; line-height: 1.35; }
+.chips-next li { border-style: dashed; border-color: var(--ink-soft); background: transparent; color: var(--ink-soft); }
